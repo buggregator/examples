@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Your cart · Northwind</title>
+<link rel="stylesheet" href="/shop.css">
+<header>Northwind</header>
+<main>
+<h1>Your cart</h1>
+<table>
+<tr><th>Item</th><th>Price</th><th>Quantity</th></tr>
+<?php foreach ($cart->lines as $line): ?>
+<tr><td><?= htmlspecialchars($line->name) ?></td><td><?= htmlspecialchars($line->priceLabel) ?></td><td><?= $line->quantity ?></td></tr>
+<?php endforeach ?>
+</table>
+<p class="total">Total <strong>€<?= $total ?></strong></p>
+<button>Go to checkout</button>
+</main>
+</html>
