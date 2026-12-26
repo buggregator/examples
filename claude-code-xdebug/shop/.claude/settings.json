@@ -1,7 +1,7 @@
 {
   "enabledMcpjsonServers": ["buggregator"],
   "permissions": {
-    "allow": ["mcp__buggregator__*", "Edit", "Bash(curl:*)"],
+    "allow": ["mcp__buggregator__*", "Edit(src/**)", "Bash(curl:*)"],
     "deny": ["Bash(docker:*)"]
   }
 }

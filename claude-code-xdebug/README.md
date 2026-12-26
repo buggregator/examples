@@ -43,7 +43,7 @@ To start again: `git restore src`. To stop: `docker compose down`, in the folder
 | `compose.yaml` | Buggregator with MCP and the Xdebug proxy turned on, and the shop |
 | `docker/xdebug.ini` | Xdebug connects to the `buggregator` container, port 9003, only for a request with `XDEBUG_TRIGGER=1` |
 | `shop/.mcp.json` | tells Claude Code where Buggregator is |
-| `shop/.claude/settings.json` | allows the Buggregator tools, editing files and `curl`; denies `docker` |
+| `shop/.claude/settings.json` | allows the Buggregator tools, editing files in `src` and `curl`; denies `docker` |
 | `shop/CLAUDE.md` | what the agent has to know about this project |
 
 **Cursor:** put the same server into `.cursor/mcp.json`:
