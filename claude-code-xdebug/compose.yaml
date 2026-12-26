@@ -1,0 +1,23 @@
+services:
+  buggregator:
+    image: ghcr.io/buggregator/server:2.23.0
+    ports:
+      - 127.0.0.1:8000:8000 # the web page
+      - 127.0.0.1:8001:8001 # MCP, for the agent
+    environment:
+      MCP_ENABLED: "true"
+      MCP_TRANSPORT: http
+      MCP_ADDR: ":8001"
+      XDEBUG_PROXY_ENABLED: "true"
+      XDEBUG_PROXY_ADDR: 0.0.0.0:9003
+      XDEBUG_PROXY_MODE: standalone # no IDE: Buggregator drives the session
+
+  shop:
+    build: docker
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - ./shop:/app
+      - ./database:/data
+    depends_on:
+      - buggregator

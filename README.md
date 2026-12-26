@@ -14,6 +14,10 @@ Open browser url http://127.0.0.1:8000
 
 ![photo_2021-10-08_13-14-32](https://user-images.githubusercontent.com/773481/136540042-fb052f71-512b-4447-b91f-9ac14f0d3f09.jpg)
 
+## More examples
+
+- [claude-code-xdebug](claude-code-xdebug): Claude Code finds a PHP bug with Xdebug, over MCP. A project of its own, with Docker Compose.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
