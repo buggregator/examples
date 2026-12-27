@@ -1,0 +1,32 @@
+{
+  "id": "evt_test_northwind_1042",
+  "object": "event",
+  "api_version": "2026-11-18.endive",
+  "created": 1798358400,
+  "data": {
+    "object": {
+      "id": "cs_test_northwind_1042",
+      "object": "checkout.session",
+      "amount_subtotal": 129900,
+      "amount_total": 129900,
+      "client_reference_id": "NW-1042",
+      "currency": "eur",
+      "customer": null,
+      "livemode": false,
+      "metadata": {},
+      "mode": "payment",
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "status": "complete"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
