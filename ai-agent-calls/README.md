@@ -47,6 +47,17 @@ client = OpenAI(
 )
 ```
 
+The proxy signs its certificates with its own CA. To keep the check on, trust that CA instead of `verify=False`:
+
+```python
+import ssl
+from urllib.request import urlopen
+
+ca = urlopen('http://buggregator:8000/api/proxy/ca.crt').read().decode()
+# …
+        verify=ssl.create_default_context(cadata=ca),
+```
+
 The rules in `buggregator.yaml` answer in place of `api.openai.com`. The answers are written for this chat: they go by the
 number of messages, not by what you type. The tokens were counted with OpenAI's tokenizer; the real API may differ by a few.
 
