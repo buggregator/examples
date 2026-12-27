@@ -20,6 +20,7 @@ Open browser url http://127.0.0.1:8000
 - [opentelemetry-php-go](opentelemetry-php-go): a slow order through a PHP and a Go service, in one OpenTelemetry trace. A project of its own, with Docker Compose.
 - [stripe-webhooks](stripe-webhooks): catch a Stripe webhook once, replay it and fix the handler. No Stripe account needed. A project of its own, with Docker Compose.
 - [xdebug-docker](xdebug-docker): Xdebug in Docker from zero, then step through PHP in the browser. A project of its own, with Docker Compose.
+- [ai-agent-calls](ai-agent-calls): see what an AI agent really sends to the model: messages, tools, retries, tokens. No API key needed. A project of its own, with Docker Compose.
 
 ## License
 

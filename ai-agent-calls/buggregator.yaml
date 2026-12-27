@@ -1,0 +1,67 @@
+# Buggregator plays the model here: these rules answer in place of api.openai.com, so you need no key.
+# The answers are written by hand for one chat, see README.md. The first rule that fits acts.
+# To talk to the real model, delete the rules and set OPENAI_API_KEY, see README.md.
+proxy_rules:
+  - name: "after the second answer"
+    host: api.openai.com
+    path: /v1/chat/completions
+    conditions:
+      - { in: body, name: messages.9, op: exists }
+    delay: 620ms
+    status: 200
+    headers: { Content-Type: application/json }
+    template: true
+    body: '{"id": "chatcmpl-{{ fake "uuid" }}", "object": "chat.completion", "created": {{ now "unix" }}, "model": "gpt-4o-mini-2024-07-18", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "You are welcome, Anna."}}], "usage": {"prompt_tokens": 391, "completion_tokens": 7, "total_tokens": 398}}'
+
+  - name: "get_charges has answered"
+    host: api.openai.com
+    path: /v1/chat/completions
+    conditions:
+      - { in: body, name: messages.7, op: exists }
+    delay: 1710ms
+    status: 200
+    headers: { Content-Type: application/json }
+    template: true
+    body: '{"id": "chatcmpl-{{ fake "uuid" }}", "object": "chat.completion", "created": {{ now "unix" }}, "model": "gpt-4o-mini-2024-07-18", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "You are right, and I am sorry. 84.50 EUR was taken from your card. Please do not pay again. A colleague will finish your order."}}], "usage": {"prompt_tokens": 348, "completion_tokens": 34, "total_tokens": 382}}'
+
+  - name: "the customer asks again"
+    host: api.openai.com
+    path: /v1/chat/completions
+    conditions:
+      - { in: body, name: messages.5, op: exists }
+    delay: 840ms
+    status: 200
+    headers: { Content-Type: application/json }
+    template: true
+    body: '{"id": "chatcmpl-{{ fake "uuid" }}", "object": "chat.completion", "created": {{ now "unix" }}, "model": "gpt-4o-mini-2024-07-18", "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {"role": "assistant", "content": null, "tool_calls": [{"id": "call_2", "type": "function", "function": {"name": "get_charges", "arguments": "{\"order\": \"NW-20418\"}"}}]}}], "usage": {"prompt_tokens": 292, "completion_tokens": 20, "total_tokens": 312}}'
+
+  - name: "get_order has answered, first try: overloaded"
+    host: api.openai.com
+    path: /v1/chat/completions
+    conditions:
+      - { in: body, name: messages.3, op: exists }
+      - { in: header, name: x-stainless-retry-count, op: equals, value: "0" }
+    delay: 320ms
+    status: 503
+    headers: { Content-Type: application/json }
+    body: '{"error": {"message": "The server is currently overloaded, please try again later.", "type": "server_error", "param": null, "code": null}}'
+
+  - name: "get_order has answered, second try"
+    host: api.openai.com
+    path: /v1/chat/completions
+    conditions:
+      - { in: body, name: messages.3, op: exists }
+    delay: 1620ms
+    status: 200
+    headers: { Content-Type: application/json }
+    template: true
+    body: '{"id": "chatcmpl-{{ fake "uuid" }}", "object": "chat.completion", "created": {{ now "unix" }}, "model": "gpt-4o-mini-2024-07-18", "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "No. The payment for NW-20418 failed, so nothing was charged. You can pay again with the link in the mail."}}], "usage": {"prompt_tokens": 240, "completion_tokens": 28, "total_tokens": 268}}'
+
+  - name: "the first question"
+    host: api.openai.com
+    path: /v1/chat/completions
+    delay: 910ms
+    status: 200
+    headers: { Content-Type: application/json }
+    template: true
+    body: '{"id": "chatcmpl-{{ fake "uuid" }}", "object": "chat.completion", "created": {{ now "unix" }}, "model": "gpt-4o-mini-2024-07-18", "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {"role": "assistant", "content": null, "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "get_order", "arguments": "{\"id\": \"NW-20418\"}"}}]}}], "usage": {"prompt_tokens": 182, "completion_tokens": 20, "total_tokens": 202}}'

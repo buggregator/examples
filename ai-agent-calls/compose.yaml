@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: ./bot
+    init: true
+    command: sleep infinity
+    volumes:
+      - ./bot:/app
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-no-key-needed}
+
+  buggregator:
+    image: ghcr.io/buggregator/server:2.23.0
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - ./buggregator.yaml:/buggregator.yaml:ro
