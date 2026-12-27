@@ -1,0 +1,17 @@
+{
+    "require": {
+        "slim/slim": "^4.16",
+        "slim/psr7": "^1.9",
+        "guzzlehttp/guzzle": "^8.9",
+        "open-telemetry/sdk": "^1.21",
+        "open-telemetry/exporter-otlp": "^1.8",
+        "open-telemetry/opentelemetry-auto-slim": "^1.5",
+        "open-telemetry/opentelemetry-auto-guzzle": "^1.5"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "tbachert/spi": true
+        }
+    }
+}
