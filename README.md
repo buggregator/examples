@@ -17,6 +17,7 @@ Open browser url http://127.0.0.1:8000
 ## More examples
 
 - [claude-code-xdebug](claude-code-xdebug): Claude Code finds a PHP bug with Xdebug, over MCP. A project of its own, with Docker Compose.
+- [ai-agent-calls](ai-agent-calls): see what an AI agent really sends to the model: messages, tools, retries, tokens. No API key needed. A project of its own, with Docker Compose.
 
 ## License
 
