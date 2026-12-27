@@ -16,7 +16,8 @@ docker compose up -d --build
 ```
 
 - The shop: http://localhost:8080. Click **Place order**.
-- The traces: http://localhost:8000/traces. Go sends its spans every five seconds.
+- The traces: http://localhost:8000/traces. Go sends its spans every five seconds. `GET /` is the page itself, the order is
+  `POST /orders`.
 
 ## How the services send traces
 

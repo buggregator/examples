@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <title>Northwind</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
 <h1>Northwind</h1>
 <?php if ($seconds === null): ?>
 <h2>Your basket</h2>
