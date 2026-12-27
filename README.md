@@ -18,6 +18,8 @@ Open browser url http://127.0.0.1:8000
 
 - [claude-code-xdebug](claude-code-xdebug): Claude Code finds a PHP bug with Xdebug, over MCP. A project of its own, with Docker Compose.
 - [opentelemetry-php-go](opentelemetry-php-go): a slow order through a PHP and a Go service, in one OpenTelemetry trace. A project of its own, with Docker Compose.
+- [stripe-webhooks](stripe-webhooks): catch a Stripe webhook once, replay it and fix the handler. No Stripe account needed. A project of its own, with Docker Compose.
+- [xdebug-docker](xdebug-docker): Xdebug in Docker from zero, then step through PHP in the browser. A project of its own, with Docker Compose.
 
 ## License
 
