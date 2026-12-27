@@ -1,0 +1,7 @@
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1d2733; background: #eef1f4; }
+main { max-width: 640px; margin: 80px auto; padding: 28px 40px; background: #fff; border-radius: 12px; }
+h1 { margin: 0 0 16px; font-size: 30px; }
+dl { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+dt, dd { margin: 0; padding: 12px 0; border-top: 1px solid #dde3e9; }
+dd { text-align: right; font-weight: 600; }
+.total { font-size: 24px; font-weight: 700; }
