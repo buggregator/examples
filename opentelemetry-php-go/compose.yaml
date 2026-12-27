@@ -1,0 +1,40 @@
+services:
+  shop:
+    build: ./shop
+    ports:
+      - 127.0.0.1:8080:80
+    volumes:
+      - ./shop/public:/var/www/html/public
+    environment:
+      OTEL_PHP_AUTOLOAD_ENABLED: "true"
+      OTEL_SERVICE_NAME: shop
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://buggregator:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+    depends_on: [stock, buggregator]
+
+  stock:
+    build: ./stock
+    environment:
+      OTEL_SERVICE_NAME: stock
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://buggregator:4317
+      DATABASE_URL: postgres://stock:stock@db:5432/stock
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: postgres:18-alpine
+    command: postgres -c max_parallel_workers_per_gather=0 # one core for a query, as on a small server
+    environment:
+      POSTGRES_USER: stock
+      POSTGRES_PASSWORD: stock
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U stock
+      interval: 1s
+      retries: 60
+
+  buggregator:
+    image: ghcr.io/buggregator/server:2.23.0
+    ports:
+      - 127.0.0.1:8000:8000
