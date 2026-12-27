@@ -17,6 +17,7 @@ Open browser url http://127.0.0.1:8000
 ## More examples
 
 - [claude-code-xdebug](claude-code-xdebug): Claude Code finds a PHP bug with Xdebug, over MCP. A project of its own, with Docker Compose.
+- [xdebug-docker](xdebug-docker): Xdebug in Docker from zero, then step through PHP in the browser. A project of its own, with Docker Compose.
 
 ## License
 
