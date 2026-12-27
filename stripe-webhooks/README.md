@@ -79,6 +79,7 @@ stripe listen \
 ```
 
 It prints a signing secret: put it into `STRIPE_WEBHOOK_SECRET` in `compose.yaml` and run `docker compose up -d`.
+The shop knows only its own orders: create the Checkout Session with `client_reference_id` set to `NW-1042`, else it answers `500`.
 
 ## Good to know
 
